@@ -1,0 +1,110 @@
+import 'package:flutter/material.dart';
+
+void main() {
+  runApp(MyApp());
+}
+
+class MyApp extends StatelessWidget {
+  @override
+  Widget build(BuildContext context) {
+    return MaterialApp(
+      debugShowCheckedModeBanner: false,
+      home: PrimeraVentana(),
+    );
+  }
+}
+
+class PrimeraVentana extends StatelessWidget {
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: AppBar(
+        title: Text("Pagina Principal"),
+        centerTitle: true,
+      ),
+      body: Center(
+        child: SingleChildScrollView(
+          child: Column(
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: [
+
+              // 1️⃣ TÍTULO CON ESTILOS
+              Text(
+                "Bienvenido a mi App",
+                style: TextStyle(
+                  fontSize: 28,
+                  fontWeight: FontWeight.bold,
+                  color: Colors.blue,
+                  letterSpacing: 2,
+                ),
+              ),
+
+              SizedBox(height: 20),
+
+              // 2️⃣ IMAGEN DESDE INTERNET
+              Image.network(
+                "https://flutter.dev/images/flutter-logo-sharing.png",
+                height: 150,
+              ),
+
+              SizedBox(height: 20),
+
+              // 3️⃣ TEXTO DE 5 LÍNEAS CON ESTILOS
+              Padding(
+                padding: const EdgeInsets.all(16.0),
+                child: Text(
+                  "Flutter es un framework poderoso.\n"
+                  "Permite crear aplicaciones multiplataforma.\n"
+                  "Es desarrollado por Google.\n"
+                  "Usa el lenguaje Dart.\n"
+                  "Facilita el diseño de interfaces modernas.",
+                  textAlign: TextAlign.center,
+                  style: TextStyle(
+                    fontSize: 16,
+                    color: Colors.black87,
+                    fontStyle: FontStyle.italic,
+                  ),
+                ),
+              ),
+
+              SizedBox(height: 20),
+
+              // 4️⃣ BOTÓN "HOLA"
+              ElevatedButton(
+                onPressed: () {
+                  Navigator.push(
+                    context,
+                    MaterialPageRoute(
+                      builder: (context) => SegundaVentana(),
+                    ),
+                  );
+                },
+                child: Text("Hola"),
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+class SegundaVentana extends StatelessWidget {
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: AppBar(
+        title: Text("Segunda Ventana"),
+        centerTitle: true,
+      ),
+      body: Center(
+        child: ElevatedButton(
+          onPressed: () {
+            Navigator.pop(context);
+          },
+          child: Text("Adiós"),
+        ),
+      ),
+    );
+  }
+}
